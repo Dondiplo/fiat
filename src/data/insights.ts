@@ -26,7 +26,7 @@ export type Insight = {
 export const insights: Insight[] = [
   {
     slug: "copyright-act-2022-nigerian-artists-and-producers",
-    title: "What the Copyright Act 2022 means for Nigerian artists and producers",
+    title: "What The Copyright Act 2022 Means For Nigerian Artists And Producers",
     type: "Insight",
     date: "2026-11-23",
     authors: ["yusuf-amuda-kannike", "adele-sheriff"],
@@ -110,7 +110,7 @@ export const insights: Insight[] = [
   },
   {
     slug: "real-estate-nigeria-conduit-for-money-laundering",
-    title: "Real estate in Nigeria: a conduit pipe for money laundering",
+    title: "Real Estate In Nigeria: A Conduit Pipe For Money Laundering",
     type: "Insight",
     date: "2026-11-23",
     authors: ["adele-sheriff"],
@@ -173,7 +173,7 @@ export const insights: Insight[] = [
   },
   {
     slug: "who-regulates-a-car-that-flies",
-    title: "Who regulates a car that flies? A Nigerian perspective",
+    title: "Who Regulates A Car That Flies? A Nigerian Perspective",
     type: "Insight",
     date: "2026-11-16",
     authors: ["yusuf-amuda-kannike"],

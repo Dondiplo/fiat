@@ -53,9 +53,13 @@ export function CookieBanner() {
           Your privacy
         </p>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          We only store this choice on your device. With your permission, we may also use optional cookies to understand how visitors use our website. You can change your mind at any time.{" "}
+          We don’t use analytics, advertising or tracking cookies. We only store your choice on this device, and we will ask before using any optional cookies in future. You can change your mind at any time.{" "}
           <Link href="/cookie-policy" className="font-semibold text-navy-900 underline decoration-gold underline-offset-4">
             Cookie policy
+          </Link>{" "}
+          ·{" "}
+          <Link href="/privacy" className="font-semibold text-navy-900 underline decoration-gold underline-offset-4">
+            Privacy notice
           </Link>
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">

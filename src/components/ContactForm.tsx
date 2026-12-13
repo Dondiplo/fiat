@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { practicesByName } from "@/data/practices";
 import { site } from "@/data/site";
@@ -65,7 +66,12 @@ export function ContactForm() {
         <textarea name="message" required rows={5} className={`${field} h-auto py-3`} />
       </label>
       <p className="text-xs leading-relaxed text-muted sm:col-span-2">
-        Please don’t include confidential information until we have confirmed we can act for you. Sending an enquiry does not create a lawyer–client relationship.
+        Please don’t include confidential information until we have confirmed we can act for you. Sending an enquiry does not create a lawyer–client relationship. We use your details only to respond to your enquiry, as
+        explained in our{" "}
+        <Link href="/privacy" className="font-semibold text-navy-900 underline decoration-gold underline-offset-4">
+          privacy notice
+        </Link>
+        .
       </p>
       <div className="sm:col-span-2">
         <button type="submit" className="btn btn-primary w-full sm:w-auto">

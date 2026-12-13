@@ -88,13 +88,13 @@ export function Avatar({ name, photo, size = "md" }: { name: string; photo?: Per
   );
 }
 
-export function InsightCard({ insight, featured = false }: { insight: Insight; featured?: boolean }) {
+export function InsightCard({ insight }: { insight: Insight }) {
   const authors = insight.authors.map(getPerson).filter((x) => x !== undefined);
   return (
-    <article data-reveal className={`group relative flex h-full flex-col overflow-hidden rounded-sm border border-line bg-white transition hover:border-navy-900/40 hover:shadow-[0_18px_40px_-24px_rgba(11,31,77,0.35)] ${featured ? "p-6 sm:p-10" : "p-5 sm:p-6"}`}>
+    <article data-reveal className={`group relative flex h-full flex-col overflow-hidden rounded-sm border border-line bg-white transition hover:border-navy-900/40 hover:shadow-[0_18px_40px_-24px_rgba(11,31,77,0.35)] p-5 sm:p-6`}>
       {insight.image && (
-        <div className={`relative aspect-video bg-navy-900 ${featured ? "-mx-6 -mt-6 mb-6 sm:-mx-10 sm:-mt-10 sm:mb-8" : "-mx-5 -mt-5 mb-5 sm:-mx-6 sm:-mt-6"}`}>
-          <Image src={insight.image.src} alt="" fill sizes={featured ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"} placeholder="blur" className="object-cover" />
+        <div className="relative -mx-5 -mt-5 mb-5 aspect-video bg-navy-900 sm:-mx-6 sm:-mt-6">
+          <Image src={insight.image.src} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" placeholder="blur" className="object-cover" />
         </div>
       )}
       <div className="flex items-center gap-3 text-xs font-semibold">
@@ -103,24 +103,24 @@ export function InsightCard({ insight, featured = false }: { insight: Insight; f
           {formatDate(insight.date)}
         </time>
       </div>
-      <h3 className={`mt-4 font-semibold tracking-tight leading-tight text-navy-900 ${featured ? "text-2xl sm:text-4xl" : "text-2xl"}`}>
+      <h3 className="mt-4 line-clamp-3 text-2xl leading-tight font-semibold tracking-tight text-navy-900">
         <Link href={`/insights/${insight.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-gold group-hover:decoration-1 group-hover:underline-offset-4">
           {insight.title}
         </Link>
       </h3>
-      <p className={`mt-3 leading-relaxed text-muted ${featured ? "line-clamp-4 text-sm sm:line-clamp-none sm:text-lg" : "line-clamp-3 text-sm"}`}>{insight.summary}</p>
+      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{insight.summary}</p>
       {authors.length > 0 && (
-        <ul className="mt-auto grid gap-3 pt-6">
-          {authors.map((author) => (
-            <li key={author.slug} className="flex items-center gap-3">
-              <Avatar name={author.name} photo={author.photo} size="sm" />
-              <div className="text-sm leading-tight">
-                <p className="font-semibold text-navy-900">{displayName(author)}</p>
-                <p className="text-muted">{author.role}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-auto flex items-center gap-3 pt-6">
+          <div className="flex shrink-0 -space-x-3">
+            {authors.map((author) => (
+              <Avatar key={author.slug} name={author.name} photo={author.photo} size="sm" />
+            ))}
+          </div>
+          <div className="text-sm leading-tight">
+            <p className="font-semibold text-navy-900">{authors.map(displayName).join(" & ")}</p>
+            <p className="text-muted">{authors.length > 1 ? "Co-authors" : authors[0].role}</p>
+          </div>
+        </div>
       )}
     </article>
   );

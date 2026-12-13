@@ -13,7 +13,7 @@ const quick = [
 
 const legal = [
   { label: "Disclaimer", href: "/legal#disclaimer" },
-  { label: "Privacy Notice", href: "/legal#privacy" },
+  { label: "Privacy Notice", href: "/privacy" },
   { label: "Cookie Policy", href: "/cookie-policy" },
   { label: "Accessibility", href: "/legal#accessibility" },
 ];

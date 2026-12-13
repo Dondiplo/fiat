@@ -116,8 +116,8 @@ export default function CookiePolicy() {
             {site.email}
           </a>
           . You can read more in our{" "}
-          <Link href="/legal" className="font-semibold text-navy-900 underline decoration-gold underline-offset-4">
-            legal and privacy information
+          <Link href="/privacy" className="font-semibold text-navy-900 underline decoration-gold underline-offset-4">
+            privacy notice
           </Link>
           .
         </p>

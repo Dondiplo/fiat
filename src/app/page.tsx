@@ -17,7 +17,7 @@ const promise = [
 
 export default function Home() {
   const featured = practices.filter((p) => p.featured);
-  const [lead, ...rest] = sortedInsights;
+  const latest = sortedInsights.slice(0, 3);
 
   return (
     <>
@@ -140,15 +140,10 @@ export default function Home() {
       <section className="bg-mist/60">
         <div className="container-x py-16 sm:py-24">
           <SectionHeading eyebrow="Insights" title="Latest thinking from our lawyers." action={{ label: "All insights", href: "/insights" }} />
-          <div className={`mt-10 grid gap-5 ${rest.length ? "lg:grid-cols-2" : "max-w-3xl"}`}>
-            <InsightCard insight={lead} featured />
-            {rest.length > 0 && (
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-                {rest.slice(0, 2).map((x) => (
-                  <InsightCard key={x.slug} insight={x} />
-                ))}
-              </div>
-            )}
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {latest.map((x) => (
+              <InsightCard key={x.slug} insight={x} />
+            ))}
           </div>
         </div>
       </section>
