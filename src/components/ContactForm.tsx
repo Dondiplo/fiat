@@ -8,18 +8,20 @@ import { site } from "@/data/site";
 const field = "mt-1.5 block h-12 w-full rounded-sm border border-line bg-white px-4 text-base outline-none transition focus:border-navy-900";
 
 /**
- * No backend is wired up yet: submitting opens the visitor's mail client with
- * the enquiry pre-filled. Swap `onSubmit` for a server action or form service.
+ * Submits to Netlify Forms, which emails each enquiry to the firm (the
+ * recipient is set in Netlify: Forms → Form notifications). Netlify registers
+ * the form from public/__forms.html at deploy time, so this only works on the
+ * deployed site, not in `next dev`.
  */
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  if (sent)
+  if (status === "sent")
     return (
       <div className="rounded-sm border border-navy-900/20 bg-navy-50 p-8" role="status">
         <p className="font-semibold tracking-tight text-3xl text-navy-900">Thank you.</p>
-        <p className="mt-2 text-muted">Your email client should have opened with your enquiry. A member of our team will reply within one working day.</p>
-        <button onClick={() => setSent(false)} className="mt-6 text-sm font-semibold text-navy-900 underline decoration-gold underline-offset-4">
+        <p className="mt-2 text-muted">Your enquiry has been sent. A member of our team will reply within one working day.</p>
+        <button onClick={() => setStatus("idle")} className="mt-6 text-sm font-semibold text-navy-900 underline decoration-gold underline-offset-4">
           Send another enquiry
         </button>
       </div>
@@ -27,15 +29,31 @@ export function ContactForm() {
 
   return (
     <form
-      onSubmit={(e) => {
+      name="contact"
+      onSubmit={async (e) => {
         e.preventDefault();
-        const d = new FormData(e.currentTarget);
-        const body = `Name: ${d.get("name")}\nOrganisation: ${d.get("org")}\nPhone: ${d.get("phone")}\nArea: ${d.get("area")}\n\n${d.get("message")}`;
-        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(body)}`;
-        setSent(true);
+        const data = new FormData(e.currentTarget);
+        data.set("form-name", "contact");
+        setStatus("sending");
+        try {
+          const res = await fetch("/__forms.html", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+          });
+          setStatus(res.ok ? "sent" : "error");
+        } catch {
+          setStatus("error");
+        }
       }}
       className="grid gap-5 sm:grid-cols-2"
     >
+      {/* Honeypot: hidden from people, filled in by spam bots, which Netlify then discards. */}
+      <p hidden>
+        <label>
+          Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
+        </label>
+      </p>
       <label className="text-sm font-semibold text-navy-900">
         Full name *
         <input name="name" required autoComplete="name" className={field} />
@@ -74,9 +92,18 @@ export function ContactForm() {
         .
       </p>
       <div className="sm:col-span-2">
-        <button type="submit" className="btn btn-primary w-full sm:w-auto">
-          Send enquiry
+        <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full disabled:opacity-60 sm:w-auto">
+          {status === "sending" ? "Sending…" : "Send enquiry"}
         </button>
+        {status === "error" && (
+          <p role="alert" className="mt-4 text-sm text-red-700">
+            Sorry, your enquiry could not be sent. Please try again, or email us at{" "}
+            <a href={`mailto:${site.email}`} className="font-semibold underline underline-offset-4">
+              {site.email}
+            </a>
+            .
+          </p>
+        )}
       </div>
     </form>
   );

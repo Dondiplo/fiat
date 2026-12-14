@@ -15,13 +15,17 @@ export default function Contact() {
           <ContactForm />
         </div>
         <aside className="order-first space-y-4 lg:order-none lg:col-span-5 lg:space-y-6">
-          <a data-reveal href={`mailto:${site.email}`} className="flex items-center gap-3 rounded-sm bg-navy-900 p-6 text-white transition hover:bg-navy-800">
-            <Mail className="size-5 text-gold-light" />
-            <span>
-              <span className="block text-xs tracking-widest text-white/70 uppercase">General enquiries</span>
-              <span className="font-semibold">{site.email}</span>
-            </span>
-          </a>
+          <div data-reveal className="flex gap-3 rounded-sm bg-navy-900 p-6 text-white">
+            <Mail className="mt-0.5 size-5 shrink-0 text-gold-light" />
+            <div className="min-w-0">
+              <p className="text-xs tracking-widest text-white/70 uppercase">General enquiries</p>
+              {site.emails.map((e) => (
+                <a key={e} href={`mailto:${e}`} className="block py-1 font-semibold wrap-anywhere hover:text-gold-light">
+                  {e}
+                </a>
+              ))}
+            </div>
+          </div>
           {offices.map((o) => (
             <div key={o.city} data-reveal className="rounded-sm border border-line p-6">
               <p className="text-2xl font-semibold tracking-tight text-navy-900">{o.city}</p>

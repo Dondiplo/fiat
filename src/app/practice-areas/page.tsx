@@ -32,6 +32,19 @@ export default function PracticeAreas() {
               </div>
             </li>
           ))}
+          <li className="group relative flex flex-col bg-navy-900 p-6 text-white sm:p-8">
+            <div data-reveal className="flex h-full flex-col">
+              <h2 className="text-2xl font-semibold tracking-tight">
+                <Link href="/contact" className="after:absolute after:inset-0">
+                  Not sure who you need?
+                </Link>
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">Tell us about your matter and we will put you in touch with the right lawyer.</p>
+              <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-gold-light">
+                Contact us <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+              </span>
+            </div>
+          </li>
         </ul>
       </section>
       <CtaBand />

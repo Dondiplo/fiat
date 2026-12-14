@@ -114,7 +114,7 @@ export const insights: Insight[] = [
     type: "Insight",
     date: "2026-11-23",
     authors: ["adele-sheriff"],
-    practices: ["real-estate-construction", "property-conveyancing", "regulatory-compliance", "criminal-law-defence"],
+    practices: ["property-conveyancing", "regulatory-compliance", "criminal-law-defence"],
     summary:
       "Luxury property has become one of the easiest ways to make criminal money look clean. This article explains why the Nigerian market is so exposed, what the law already requires, and what must change to close the gaps.",
     image: { src: realEstateLaundering, alt: "A model house on a lawyer’s desk with liquid gold poured through a funnel into it, beside scales of justice and a sealed deed" },

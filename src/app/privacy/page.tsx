@@ -67,15 +67,15 @@ export default function PrivacyNotice() {
 
         <Section id="what-we-collect" title="The information we collect">
           <p>
-            <strong>When you contact us:</strong> your name, email address, phone number, organisation and the details you give us about your enquiry. Our contact form does not store anything on our website; it opens your own email
-            application so that you send the message to us directly.
+            <strong>When you contact us:</strong> your name, email address, phone number, organisation and the details you give us about your enquiry. When you use our contact form, your message is received by our website hosting
+            provider and forwarded to our email inbox.
           </p>
           <p>
             <strong>When you become a client:</strong> identity and contact details; proof of identity and address and, for companies, information about directors, shareholders and beneficial owners, which the Money Laundering
             (Prevention and Prohibition) Act 2022 requires us to verify; information about your matter, which may include details of other people involved; and billing and payment details.
           </p>
           <p>
-            <strong>Sensitive personal data:</strong> some matters, such as criminal, family or personal injury cases, involve sensitive information, including health, criminal records or family life. We collect it only where it is
+            <strong>Sensitive personal data:</strong> some matters, such as criminal or human rights cases, involve sensitive information, including health, criminal records or family life. We collect it only where it is
             needed to advise you or to establish, exercise or defend legal claims, or where you have given your explicit consent.
           </p>
           <p>
@@ -180,7 +180,7 @@ export default function PrivacyNotice() {
 
         <Section id="children" title="Children">
           <p>
-            Our website is not directed at children, and we do not knowingly collect children’s personal data through it. Where we act in a matter involving a child, such as a custody case, we process their data only as the matter
+            Our website is not directed at children, and we do not knowingly collect children’s personal data through it. Where we act in a matter involving a child, we process their data only as the matter
             requires and with the consent of a parent or guardian where the law requires.
           </p>
         </Section>

@@ -25,7 +25,7 @@ export const people: Person[] = [
     name: "Adele C. Sheriff",
     shortName: "Sheriff",
     role: "Founder/Principal Partner",
-    practices: ["criminal-law-defence", "dispute-resolution", "property-conveyancing", "real-estate-construction", "corporate-m-and-a", "entertainment-law"],
+    practices: ["criminal-law-defence", "dispute-resolution", "property-conveyancing", "corporate-m-and-a", "entertainment-law"],
     focus: ["Criminal Law", "Civil Litigation", "Property Law", "Corporate Law", "Business Law", "Entertainment Law"],
     photo: adeleSheriff,
     bio: [
@@ -41,7 +41,7 @@ export const people: Person[] = [
     name: "Yusuf Amuda-Kannike",
     shortName: "Yusuf",
     role: "Partner",
-    practices: ["technology-media-telecoms", "data-protection-privacy", "dispute-resolution", "energy-natural-resources", "corporate-m-and-a", "regulatory-compliance"],
+    practices: ["technology-media-telecoms", "data-protection-privacy", "dispute-resolution", "corporate-m-and-a", "regulatory-compliance"],
     focus: ["Technology Law", "Litigation & Advocacy", "Alternative Dispute Resolution", "Energy Law", "Corporate Practice"],
     photo: yusufAmudaKannike,
     bio: [

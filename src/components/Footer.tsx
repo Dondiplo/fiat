@@ -70,18 +70,20 @@ export function Footer() {
                 </a>
               </li>
             ))}
-            <li>
-              <a href={`mailto:${site.email}`} className="flex items-center gap-4 px-4 py-3.5 transition active:bg-navy-50">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-navy-50 text-navy-900">
-                  <Mail className="size-4" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-navy-900">Email</span>
-                  <span className="block text-sm wrap-anywhere text-ink/80">{site.email}</span>
-                </span>
-                <ArrowRight className="size-4 shrink-0 text-gold" />
-              </a>
-            </li>
+            {site.emails.map((e) => (
+              <li key={e}>
+                <a href={`mailto:${e}`} className="flex items-center gap-4 px-4 py-3.5 transition active:bg-navy-50">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-navy-50 text-navy-900">
+                    <Mail className="size-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-navy-900">Email</span>
+                    <span className="block text-sm wrap-anywhere text-ink/80">{e}</span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-gold" />
+                </a>
+              </li>
+            ))}
           </ul>
 
           <nav data-reveal aria-label="Footer" className="mt-8">
@@ -126,9 +128,11 @@ export function Footer() {
             {/* Spans the row until there is room for the full address in a third column. */}
             <li className="col-span-2 text-sm xl:col-span-1">
               <p className="text-xl font-semibold tracking-tight text-navy-900">Email</p>
-              <a href={`mailto:${site.email}`} className="inline-flex min-h-10 items-center gap-2 font-semibold wrap-anywhere text-navy-900 hover:text-navy-700">
-                <Mail className="size-4 text-gold" /> {site.email}
-              </a>
+              {site.emails.map((e) => (
+                <a key={e} href={`mailto:${e}`} className="flex min-h-10 items-center gap-2 font-semibold wrap-anywhere text-navy-900 hover:text-navy-700">
+                  <Mail className="size-4 shrink-0 text-gold" /> {e}
+                </a>
+              ))}
             </li>
           </ul>
         </div>

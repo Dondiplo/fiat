@@ -5,6 +5,7 @@ export const site = {
   shortName: "Fiat Justitia",
   tagline: "Let justice be done",
   email: "fiatjustitia@gmail.com",
+  emails: ["info@fjattorneys.com", "fiatjustitia@gmail.com"],
   social: {
     linkedin: "https://www.linkedin.com/",
     x: "https://x.com/",

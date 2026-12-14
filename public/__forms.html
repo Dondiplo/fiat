@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Forms</title>
+  </head>
+  <body>
+    <!--
+      Never shown to visitors. Netlify scans this file at deploy time to register
+      the "contact" form; ContactForm.tsx posts its submissions here. Keep the
+      field names in step with that component.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="org" />
+      <input name="email" type="email" />
+      <input name="phone" />
+      <input name="area" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
